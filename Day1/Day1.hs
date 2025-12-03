@@ -1,4 +1,3 @@
-import Distribution.Simple.InstallDirs (defaultInstallDirs')
 input :: IO String
 input  = readFile "Day1Input.txt"
 
