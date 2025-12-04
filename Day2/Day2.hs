@@ -31,11 +31,21 @@ count :: Int -> Int -> Int -> Int -> Int
 count n curr lb ub | curr > ub = n
                    | otherwise = if predouble (show curr) then count (n+curr) (curr+1) lb ub else count n (curr+1) lb ub
 
+repeats :: String -> String ->  Bool
+repeats [] o = False
+repeats p o = do 
+                let mult  = div (length o) (length p)
+                if concat (replicate mult p) == o then True else repeats (init p) o
+
+count2 :: Int -> Int -> Int -> Int -> Int
+count2 n curr lb ub | curr > ub = n
+                   | otherwise = if repeats (fst (splitAt (div (length (show curr)) 2) (show curr))) (show curr) then count2 (n+curr) (curr+1) lb ub else count2 n (curr+1) lb ub
+
 total :: [Data.Text.Text] -> Int -> Int
 total [] n = n
 total (x: xs) n = do 
                         let (lb, ub) = getRanges x  
-                        total xs (count n lb lb ub)              
+                        total xs (count2 n lb lb ub)              
 run :: IO Int
 run = do
         i <- input
